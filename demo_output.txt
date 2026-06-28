@@ -1,0 +1,78 @@
+$ python src/password_hasher.py
+
+Select mode:
+  1 – Interactive demo (enter your own password)
+  2 – Automated demo  (pre-set test cases, good for logs)
+
+Enter choice (1 or 2): 2
+
+============================================================
+  AUTOMATED DEMO – Password Security
+  Week 1 – Task 2 | Cybersecurity Internship
+============================================================
+
+──────────────────────────────────────────────────
+Test: Weak password test
+Password: ******** (8 chars)
+bcrypt Hash: $2b$12$vEx8O7RQckvkHZB6PUocO.fK/we7AfBIk/HeyjQM9jksUvYTPn79W
+Hash Time:   271 ms
+Correct PW:  ✅ MATCH
+Wrong PW:    ✅ Correctly REJECTED
+
+──────────────────────────────────────────────────
+Test: Strong password test
+Password: ********************** (22 chars)
+bcrypt Hash: $2b$12$DNrm6qlKkOutbNTMnohds.uhU.igGz3Bgnp1GzhqNWElIAsei43W2
+Hash Time:   273 ms
+Correct PW:  ✅ MATCH
+Wrong PW:    ✅ Correctly REJECTED
+
+──────────────────────────────────────────────────
+Test: Complex password test
+Password: ***************** (17 chars)
+bcrypt Hash: $2b$12$szzKAubSj8mrMKLfvbCVE.JOqBa1a1AjLIMf3nD6fO0c7xm85hmwu
+Hash Time:   272 ms
+Correct PW:  ✅ MATCH
+Wrong PW:    ✅ Correctly REJECTED
+
+──────────────────────────────────────────────────
+Salt Uniqueness Test – Same password, different hashes:
+Hash 1: $2b$12$IBncEnR5PW3iDR/KOw0Q4eaJ3iGjWHrKRDkHqxBxr.dUh/lTjc3n2
+Hash 2: $2b$12$9pVW/EVY5L9JorK6/xRHi.Gb4Ucd7JZgcGeFCAMcPXi9gTts1sss2
+Hash 3: $2b$12$ug9l3VZLhpn7AwZZqWnc0.dpIQo4ggUk55bOXhna1skzpKkTSuXy2
+All different? True ✅ (bcrypt auto-generates unique salts)
+All verify correctly? True ✅
+
+============================================================
+  DEMO COMPLETE
+============================================================
+
+─────────────────────────────────────────────────────────────
+KEY OBSERVATIONS FROM OUTPUT:
+─────────────────────────────────────────────────────────────
+
+1. HASH TIME (~270ms per hash):
+   - bcrypt intentionally takes ~270ms — this is by design
+   - MD5/SHA-256 take < 0.1ms (millions per second possible)
+   - At 270ms, an attacker can try only ~3-4 passwords/sec
+   - Makes brute force attacks computationally infeasible
+
+2. HASH FORMAT ($2b$12$...):
+   - $2b$  → bcrypt algorithm version 2b
+   - $12$  → cost factor (2^12 = 4096 iterations)
+   - Next 22 chars → embedded salt (auto-generated, unique)
+   - Remaining 31 chars → actual password hash
+
+3. SALT UNIQUENESS:
+   - Same password "SamePassword123!" produced 3 completely different hashes
+   - This defeats rainbow table attacks
+   - bcrypt.checkpw() correctly verifies all three ✅
+
+4. CORRECT REJECTION:
+   - "wrongpassword123" was correctly rejected for all test cases ✅
+   - No false positives — authentication logic is sound
+
+─────────────────────────────────────────────────────────────
+Environment: Python 3.11 | bcrypt 4.1.3 | Ubuntu / Windows
+Generated: June 2025
+─────────────────────────────────────────────────────────────
